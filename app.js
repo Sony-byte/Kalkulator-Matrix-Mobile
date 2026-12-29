@@ -916,19 +916,102 @@ function hitungLokal(payload) {
     const b = payload.b.map(toFrac);
     const n = A.length;
     if (n !== A[0].length) throw new Error("Aturan Cramer hanya berlaku untuk matriks koefisien persegi.");
+
     const detA = matDet(A);
-    if (isZeroFrac(detA)) throw new Error("det|A| = 0, Aturan Cramer tidak memberikan solusi tunggal.");
-    const steps = [{ judul: "Langkah 1: Determinan Utama", penjelasan: `det|A| = ${fmtFrac(detA)}`, matriks: fmtMat(A) }];
+    const steps = [
+      { judul: "Langkah 1: Determinan Utama", penjelasan: `det|A| = ${fmtFrac(detA)}`, matriks: fmtMat(A) }
+    ];
+
+    if (!isZeroFrac(detA)) {
+      for (let i = 0; i < n; i++) {
+        const Ai = A.map((r, rowIdx) => r.map((v, colIdx) => (colIdx === i ? b[rowIdx] : v)));
+        const detAi = matDet(Ai);
+        const xi = divFrac(detAi, detA);
+        steps.push({
+          judul: `x${i + 1} = det|A${i + 1}| / det|A| (Kolom ${i + 1} diganti b)`,
+          penjelasan: `det|A${i + 1}| = ${fmtFrac(detAi)} → x${i + 1} = ${fmtFrac(detAi)} / ${fmtFrac(detA)} = ${fmtFrac(xi)}`,
+          matriks: fmtMat(Ai)
+        });
+      }
+      return steps;
+    }
+
+    // Fallback saat det|A| = 0: hitung det|A_i| lalu selesaikan [A | b] via OBE (pecahan eksak)
+    const detInfo = [];
     for (let i = 0; i < n; i++) {
       const Ai = A.map((r, rowIdx) => r.map((v, colIdx) => (colIdx === i ? b[rowIdx] : v)));
-      const detAi = matDet(Ai);
-      const xi = divFrac(detAi, detA);
-      steps.push({
-        judul: `x${i + 1} = det|A${i + 1}| / det|A| (Kolom ${i + 1} diganti b)`,
-        penjelasan: `det|A${i + 1}| = ${fmtFrac(detAi)} → x${i + 1} = ${fmtFrac(detAi)} / ${fmtFrac(detA)} = ${fmtFrac(xi)}`,
-        matriks: fmtMat(Ai)
-      });
+      detInfo.push(`det|A${i + 1}| = ${fmtFrac(matDet(Ai))}`);
     }
+    steps.push({
+      judul: "Catatan Aturan Cramer (Singular)",
+      penjelasan: `Karena det|A| = 0, Aturan Cramer tidak memberi solusi tunggal (${detInfo.join(", ")}). Melanjutkan analisis dengan OBE pada [A | b]...`
+    });
+
+    const aug = A.map((r, i) => [...r, b[i]]);
+    const { rref, steps: obeSteps } = runOBE(aug);
+    steps.push(...obeSteps);
+
+    const pivotCols = [];
+    const pivotRowByCol = {};
+    for (let r = 0; r < n; r++) {
+      const leadCol = rref[r].slice(0, n).findIndex((v) => !isZeroFrac(v));
+      if (leadCol === -1) {
+        if (!isZeroFrac(rref[r][n])) {
+          steps.push({
+            judul: "Kesimpulan SPL (Fallback OBE)",
+            penjelasan: "Sistem <strong>tidak konsisten (tidak ada solusi)</strong> karena terdapat baris [0 ... 0 | c] dengan c ≠ 0."
+          });
+          return steps;
+        }
+      } else {
+        pivotCols.push(leadCol);
+        pivotRowByCol[leadCol] = r;
+      }
+    }
+
+    const freeCols = [];
+    for (let c = 0; c < n; c++) {
+      if (!pivotCols.includes(c)) freeCols.push(c);
+    }
+
+    const paramNames = ["t", "s", "u", "v", "w"];
+    const freeParamMap = {};
+    freeCols.forEach((col, idx) => {
+      freeParamMap[col] = paramNames[idx] || `t${idx + 1}`;
+    });
+
+    const lines = [];
+    for (let i = 0; i < n; i++) {
+      if (freeParamMap[i]) {
+        lines.push(`x${i + 1} = ${freeParamMap[i]}`);
+        continue;
+      }
+      const r = pivotRowByCol[i];
+      if (r === undefined) {
+        lines.push(`x${i + 1} = bebas`);
+        continue;
+      }
+      let expr = fmtFrac(rref[r][n]);
+      for (const fc of freeCols) {
+        const coeff = rref[r][fc];
+        if (!isZeroFrac(coeff)) {
+          const negCoeff = mulFrac(coeff, makeFrac(-1, 1));
+          const pName = freeParamMap[fc];
+          if (fracToNum(negCoeff) >= 0) {
+            expr += ` + ${fmtFrac(negCoeff) === "1" ? "" : fmtFrac(negCoeff)}${pName}`;
+          } else {
+            const absNeg = mulFrac(negCoeff, makeFrac(-1, 1));
+            expr += ` - ${fmtFrac(absNeg) === "1" ? "" : fmtFrac(absNeg)}${pName}`;
+          }
+        }
+      }
+      lines.push(`x${i + 1} = ${expr}`);
+    }
+
+    steps.push({
+      judul: "Solusi Tak Hingga / Parametrik (Fallback OBE)",
+      penjelasan: `Variabel bebas: ${freeCols.map((c) => `x${c + 1} = ${freeParamMap[c]}`).join(", ")}.<br>${lines.join("<br>")}`
+    });
     return steps;
   }
   if (payload.mode === "norma") {
