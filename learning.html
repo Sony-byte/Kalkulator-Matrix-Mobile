@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Learning — Rumus Matriks (Mobile)</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html,
+    body[data-device="mobile"] {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body[data-device="mobile"] .app-layout,
+    body[data-device="mobile"] .main-content,
+    body[data-device="mobile"] .view-section,
+    body[data-device="mobile"] .learning-list,
+    body[data-device="mobile"] .learning-card,
+    body[data-device="mobile"] .example-solution-grid,
+    body[data-device="mobile"] .es-col {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    body[data-device="mobile"] .learning-toc {
+      position: sticky;
+      top: 66px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 8px;
+      margin: 0 -2px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(
+        to bottom,
+        rgba(244, 246, 251, 0.96) 72%,
+        rgba(244, 246, 251, 0)
+      );
+    }
+
+    body[data-device="mobile"] .learning-toc::-webkit-scrollbar {
+      display: none;
+    }
+
+    body[data-device="mobile"] .learning-toc a {
+      scroll-snap-align: center;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    body[data-device="mobile"] .learning-toc a:active,
+    body[data-device="mobile"] .learning-toc a.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body[data-page="learning"] .learning-card {
+      scroll-margin-top: 118px;
+      padding: 16px 14px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body[data-page="learning"] .learning-card h4 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    body[data-page="learning"] .learning-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    body[data-page="learning"] .label-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    body[data-page="learning"] .copy-sol-btn {
+      background: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    body[data-page="learning"] .formula-box,
+    body[data-page="learning"] .example-box,
+    body[data-page="learning"] .solution-box {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.74rem;
+      line-height: 1.52;
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin-bottom: 0;
+    }
+
+    body[data-page="learning"] .formula-box {
+      margin-bottom: 12px;
+    }
+
+    body[data-page="learning"] .example-solution-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  </style>
+</head>
+<body data-page="learning" data-device="mobile">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-badge">Σ</span>
+      <div>
+        <h1>Pembelajaran Matriks</h1>
+        <p>Materi &amp; Rumus</p>
+      </div>
+    </div>
+    <nav class="portal-nav-group">
+      <div class="nav-label">Navigasi</div>
+      <a class="portal-tab" href="index.html">🏠 Home</a>
+      <a class="portal-tab" href="about.html">1. About Us</a>
+      <a class="portal-tab active" href="learning.html">2. Learning</a>
+      <a class="portal-tab" href="tryon.html">3. Try On</a>
+    </nav>
+  </aside>
+
+  <div class="app-layout">
+    <main class="main-content">
+      <header class="topbar">
+        <button type="button" class="btn btn-ghost sidebar-toggle-btn" id="btnToggleSidebar" aria-expanded="false">☰</button>
+        <div class="topbar-heading">
+          <h2>Learning — Rumus</h2>
+          <p>Pengertian, notasi &amp; alur langkah matriks</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="tryon.html">Try On</a>
+      </header>
+
+      <nav class="learning-toc" aria-label="Daftar materi">
+        <a href="#materi-1">1. Operasi</a>
+        <a href="#materi-2">2. Transpose</a>
+        <a href="#materi-3">3. Determinan</a>
+        <a href="#materi-4">4. OBE &amp; SPL</a>
+        <a href="#materi-5">5. Invers</a>
+        <a href="#materi-6">6. Cramer</a>
+        <a href="#materi-7">7. Norma</a>
+        <a href="#materi-8">8. Titik</a>
+      </nav>
+
+      <div class="learning-list" id="learningContent"></div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="index.html">🏠<span>Home</span></a>
+    <a href="about.html">👥<span>About</span></a>
+    <a class="active" href="learning.html">📘<span>Learning</span></a>
+    <a href="tryon.html">🧮<span>Try On</span></a>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = Array.from(document.querySelectorAll("#learningContent .learning-card"));
+      const tocLinks = Array.from(document.querySelectorAll(".learning-toc a"));
+
+      cards.forEach((card, idx) => {
+        card.id = `materi-${idx + 1}`;
+        const solBox = card.querySelector(".solution-box");
+        const solCol = solBox?.parentElement;
+        if (solBox && solCol && !solCol.querySelector(".copy-sol-btn")) {
+          const label = solCol.querySelector(".learning-sub-label");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-sol-btn";
+          btn.textContent = "Salin";
+          btn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(solBox.textContent.trim());
+              btn.textContent = "Tersalin ✓";
+            } catch (_) {
+              btn.textContent = "Gagal";
+            }
+            setTimeout(() => (btn.textContent = "Salin"), 1400);
+          });
+          if (label) {
+            const row = document.createElement("div");
+            row.className = "label-action-row";
+            label.replaceWith(row);
+            row.append(label, btn);
+          }
+        }
+      });
+
+      const setActiveToc = (id) => {
+        tocLinks.forEach((a) => {
+          const active = a.getAttribute("href") === `#${id}`;
+          a.classList.toggle("is-active", active);
+          if (active) {
+            a.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+      };
+
+      if (cards.length && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible[0]) setActiveToc(visible[0].target.id);
+          },
+          { rootMargin: "-120px 0px -60% 0px", threshold: 0.05 }
+        );
+        cards.forEach((card) => observer.observe(card));
+      }
+
+      if (tocLinks[0]) tocLinks[0].classList.add("is-active");
+    });
+  </script>
+</body>
+</html>

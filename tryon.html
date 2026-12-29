@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Try On — Kalkulator Matriks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="tryon" data-device="mobile">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-badge">Σ</span>
+      <div>
+        <h1>Pembelajaran Matriks</h1>
+        <p>Kalkulator Mobile</p>
+      </div>
+    </div>
+    <nav class="portal-nav-group">
+      <div class="nav-label">Navigasi</div>
+      <a class="portal-tab" href="index.html">🏠 Home</a>
+      <a class="portal-tab" href="about.html">1. About Us</a>
+      <a class="portal-tab" href="learning.html">2. Learning</a>
+      <a class="portal-tab active" href="tryon.html">3. Try On</a>
+    </nav>
+  </aside>
+
+  <div class="app-layout">
+    <main class="main-content">
+      <header class="topbar">
+        <button type="button" class="btn btn-ghost sidebar-toggle-btn" id="btnToggleSidebar" aria-expanded="false">☰</button>
+        <div class="topbar-heading">
+          <h2 id="modeTitle">1. Operasi &amp; Ekspresi</h2>
+          <p id="modeDesc">Pilih mode &amp; isi matriks.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnContoh">Contoh</button>
+      </header>
+
+      <div class="mode-pills" id="menuList">
+        <button class="menu-btn active" data-mode="ekspresi">1. Ekspresi</button>
+        <button class="menu-btn" data-mode="transpose">2. Transpose</button>
+        <button class="menu-btn" data-mode="obe">3. OBE (RREF)</button>
+        <button class="menu-btn" data-mode="spl">4. SPL</button>
+        <button class="menu-btn" data-mode="invers">5. Invers</button>
+        <button class="menu-btn" data-mode="cramer">6. Cramer</button>
+        <button class="menu-btn" data-mode="norma">7. Norma</button>
+        <button class="menu-btn" data-mode="titik">8. Titik</button>
+      </div>
+
+      <section class="card input-card">
+        <div id="dynamicControls" class="controls-bar"></div>
+        <div id="inputWorkspace" class="workspace"></div>
+        <div class="submit-row">
+          <button type="button" class="btn btn-ghost" id="btnReset">Reset</button>
+          <button type="button" class="btn btn-primary" id="btnHitung">Hitung Proses</button>
+        </div>
+      </section>
+
+      <section class="card output-card">
+        <h3>Proses &amp; Hasil</h3>
+        <div id="outputContainer" class="output-area">
+          <p class="placeholder-text">Masukkan angka lalu ketuk <strong>Hitung Proses</strong>.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="index.html">🏠<span>Home</span></a>
+    <a href="about.html">👥<span>About</span></a>
+    <a href="learning.html">📘<span>Learning</span></a>
+    <a class="active" href="tryon.html">🧮<span>Try On</span></a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

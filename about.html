@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About Us — Kelompok 3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="about" data-device="mobile">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-badge">Σ</span>
+      <div>
+        <h1>Pembelajaran Matriks</h1>
+        <p>Kelompok 3 • Mobile</p>
+      </div>
+    </div>
+    <nav class="portal-nav-group">
+      <div class="nav-label">Navigasi</div>
+      <a class="portal-tab" href="index.html">🏠 Home</a>
+      <a class="portal-tab active" href="about.html">1. About Us</a>
+      <a class="portal-tab" href="learning.html">2. Learning</a>
+      <a class="portal-tab" href="tryon.html">3. Try On</a>
+    </nav>
+  </aside>
+
+  <div class="app-layout">
+    <main class="main-content">
+      <header class="topbar">
+        <button type="button" class="btn btn-ghost sidebar-toggle-btn" id="btnToggleSidebar" aria-expanded="false">☰</button>
+        <div class="topbar-heading">
+          <h2>About Us</h2>
+          <p>Kelompok 3 • Anggota &amp; NIM</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="tryon.html">Try On</a>
+      </header>
+
+      <section class="card">
+        <h3>Anggota Kelompok 3</h3>
+        <div class="member-grid" id="memberList"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi bawah">
+    <a href="index.html">🏠<span>Home</span></a>
+    <a class="active" href="about.html">👥<span>About</span></a>
+    <a href="learning.html">📘<span>Learning</span></a>
+    <a href="tryon.html">🧮<span>Try On</span></a>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
